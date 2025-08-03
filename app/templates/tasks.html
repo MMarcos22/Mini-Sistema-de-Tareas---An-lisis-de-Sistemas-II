@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Mis Tareas{% endblock %}
+{% block content %}
+<h2>Mis Tareas</h2>
+<ul>
+    {% for task in tasks %}
+        <li>{{ task.title }} - <a href="{{ url_for('main.delete_task', task_id=task.id) }}">Eliminar</a></li>
+    {% endfor %}
+</ul>
+
+<h3>Agregar nueva tarea</h3>
+<form method="post" action="{{ url_for('main.add_task') }}">
+    Título: <input type="text" name="title" required><br>
+    Descripción: <input type="text" name="description"><br>
+    <button type="submit">Agregar</button>
+</form>
+{% endblock %}
